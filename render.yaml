@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: fitclub
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 -b 0.0.0.0:$PORT --timeout 60 --limit-request-line 4094 --limit-request-fields 50 app:app
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_DATABASE_URL
+        sync: false
+      - key: ADMIN_TOKEN_SHA256
+        sync: false
