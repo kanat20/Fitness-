@@ -14,104 +14,302 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}
 .w{max-width:1080px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--herofg)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
-.logo{font-weight:900;letter-spacing:.14em;font-size:1.1rem}.logo b{color:var(--acc)}
-nav a{margin-left:16px;font-size:.85rem;opacity:.85}
+header{position:sticky;top:0;z-index:10;background:var(--hero);color:var(--herofg)}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;height:56px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:1.05rem;white-space:nowrap}.logo b{color:var(--acc)}
+nav{display:flex;align-items:center;gap:12px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font-size:.82rem;opacity:.85;white-space:nowrap}
 nav a:hover{opacity:1}
-.hero{background:var(--hero);color:var(--herofg);padding:64px 0 72px;background-image:linear-gradient(120deg,rgba(228,0,43,.35),transparent 55%)}
-.hero h1{font-size:clamp(2.2rem,8vw,4.6rem);line-height:1;margin:0 0 14px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-sw{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.lang-sw button{background:transparent;color:#cfcfca;border:0;padding:4px 7px;font-size:.72rem;font-weight:700;cursor:pointer}
+.lang-sw button.on{background:var(--acc);color:#fff}
+.cab-btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:6px 10px;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.hero{background:var(--hero);color:var(--herofg);padding:56px 0 64px;background-image:linear-gradient(120deg,rgba(228,0,43,.35),transparent 55%)}
+.hero h1{font-size:clamp(2.1rem,8vw,4.4rem);line-height:1;margin:0 0 14px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
 .hero h1 span{color:var(--acc)}
-.hero p{max-width:520px;color:#cfcfca;margin:0 0 24px}
-.btn{display:inline-block;background:var(--acc);color:var(--accfg);padding:12px 22px;border-radius:6px;font-weight:700;border:0;cursor:pointer;font-size:.95rem}
-.btn.o{background:transparent;border:1.5px solid currentColor;margin-left:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:36px}
+.hero p{max-width:540px;color:#cfcfca;margin:0 0 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);padding:11px 20px;border-radius:6px;font-weight:700;border:0;cursor:pointer;font-size:.92rem;text-align:center}
+.btn.o{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.sm{padding:8px 14px;font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:34px}
 .stats div{border-left:3px solid var(--acc);padding-left:12px}
-.stats b{display:block;font-size:1.7rem}
+.stats b{display:block;font-size:1.6rem}
 .stats small{color:#bdbdb8}
-section{padding:52px 0}
-h2{font-size:1.6rem;margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
-.sub{color:var(--muted);margin:0 0 24px}
+section{padding:48px 0}
+section.alt{background:var(--card)}
+h2{font-size:1.55rem;margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
-.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+section.alt .card{background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;background:rgba(228,0,43,.12);color:var(--acc);font-size:.75rem;font-weight:800;padding:3px 9px;border-radius:99px;margin-bottom:8px}
 .trainer-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
 .trainer-card:hover,.trainer-card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
 .trainer-card .go{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:700;color:var(--acc)}
-.plan .price{font-size:1.9rem;font-weight:900}.plan .price small{font-size:.8rem;color:var(--muted);font-weight:400}
+.plan .price{font-size:1.85rem;font-weight:900}.plan .price small{font-size:.8rem;color:var(--muted);font-weight:400}
 .plan.hot{border:2px solid var(--acc)}
-.plan ul{padding-left:18px;margin:10px 0 16px;color:var(--muted);font-size:.9rem}
+.plan ul{padding-left:18px;margin:10px 0 16px;color:var(--muted);font-size:.88rem}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.85rem}
 .tabs button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
 .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .row .t{font-weight:800;min-width:56px}.row .n{flex:1}.row .n small{display:block;color:var(--muted)}
 .row .btn{padding:8px 14px;font-size:.82rem}.row .btn.done{background:#2e7d32}
-.row .btn:disabled{opacity:.55;cursor:not-allowed}
-.app{background:var(--hero);color:var(--herofg);border-radius:14px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.gal-card{padding:0;overflow:hidden;cursor:pointer}
+.gal-pic{height:150px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:.95rem;position:relative}
+.gal-1{background:linear-gradient(135deg,#1f1f23,#7a0018)}
+.gal-2{background:linear-gradient(135deg,#122432,#1d5d7a)}
+.gal-3{background:linear-gradient(135deg,#2a1f16,#8c4614)}
+.gal-4{background:linear-gradient(135deg,#18281d,#2b6b3f)}
+.gal-card .cap{padding:12px 14px;font-size:.86rem;color:var(--muted)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.calc-res{margin-top:12px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:.94rem}
+section.alt .calc-res{background:var(--card)}
+.app{background:var(--hero);color:var(--herofg);border-radius:14px;padding:26px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .qr-btn{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit}
 .qr{width:92px;height:92px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/23px 23px;border:6px solid #fff;transition:transform .15s}
 .qr-btn:hover .qr,.qr-btn:active .qr{transform:scale(1.04)}
 .qr-btn small{font-size:.75rem;color:#cfcfca}
-form{display:grid;gap:10px;max-width:420px}
-input,select{padding:11px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:1rem;width:100%}
+.faq-item{border-bottom:1px solid var(--line);padding:12px 0}
+.faq-q{width:100%;background:none;border:0;color:inherit;font:inherit;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.faq-a{display:none;color:var(--muted);font-size:.9rem;padding-top:6px}
+.faq-item.open .faq-a{display:block}
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.map-box{border-radius:10px;border:1px solid var(--line);background:linear-gradient(135deg,#1d242b,#2d3742);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-height:180px}
+.soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.soc a{padding:7px 12px;border-radius:6px;border:1px solid var(--line);font-size:.82rem;font-weight:700}
+form.lead-form{display:grid;gap:10px;max-width:440px}
+input,select,textarea{padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.95rem;width:100%;font-family:inherit}
 #msg{margin:10px 0 0;color:var(--acc);font-weight:700}
 footer{background:var(--hero);color:#a9a9a4;padding:26px 0;font-size:.85rem;text-align:center}
-.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .modal-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;padding:22px;max-height:90vh;overflow:auto;position:relative}
 .modal-close{position:absolute;top:12px;right:12px;background:transparent;border:1px solid var(--line);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;line-height:1}
 .cab-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .cab-tag{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
-.cab-list{margin:12px 0 16px;padding-left:18px;color:var(--muted);font-size:.92rem}
+.cab-list{margin:10px 0 16px;padding-left:18px;color:var(--muted);font-size:.9rem}
 .qr-video{width:100%;border-radius:10px;background:#000;aspect-ratio:1/1;object-fit:cover;display:block;margin:12px 0}
 .qr-status{font-size:.9rem;color:var(--muted);margin:8px 0}
 .qr-fallback{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--acc);cursor:pointer;font-weight:700}
-@media(max-width:600px){nav a:nth-child(n+4){display:none}.btn.o{margin:10px 0 0}}
+.chat-fab{position:fixed;right:16px;bottom:18px;z-index:25;background:var(--acc);color:#fff;border:0;border-radius:99px;padding:12px 16px;font-weight:800;font-size:.88rem;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.chat-box{position:fixed;right:16px;bottom:72px;z-index:26;width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:none;flex-direction:column;overflow:hidden}
+.chat-box.open{display:flex}
+.chat-hd{background:var(--hero);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
+.chat-msgs{padding:12px;height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.86rem}
+.cm{padding:8px 10px;border-radius:8px;max-width:85%;line-height:1.35}
+.cm.bot{background:var(--bg);align-self:flex-start}
+.cm.me{background:var(--acc);color:#fff;align-self:flex-end}
+.chat-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chat-quick button{background:var(--bg);border:1px solid var(--line);color:var(--fg);border-radius:99px;padding:4px 9px;font-size:.75rem;cursor:pointer}
+.chat-in{display:flex;border-top:1px solid var(--line)}
+.chat-in input{border:0;border-radius:0;padding:10px}
+.chat-in button{background:var(--acc);color:#fff;border:0;padding:0 14px;font-weight:700;cursor:pointer}
+@media(max-width:720px){nav{display:none}}
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#top">FIT<b>CLUB</b></a>
-<nav><a href="#classes">Занятия</a><a href="#plans">Тарифы</a><a href="#trainers">Тренеры</a><a href="#app">Приложение</a><a href="#join">Вступить</a></nav></div></header>
+<header><div class="w">
+<a class="logo" href="#top">FIT<b>CLUB</b></a>
+<nav>
+<a href="#services" data-i18n="nav_services">Услуги</a>
+<a href="#classes" data-i18n="nav_classes">Занятия</a>
+<a href="#plans" data-i18n="nav_plans">Тарифы</a>
+<a href="#trainers" data-i18n="nav_trainers">Тренеры</a>
+<a href="#calc" data-i18n="nav_calc">Калькуляторы</a>
+<a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+</nav>
+<div class="hdr-right">
+<div class="lang-sw">
+<button type="button" data-lang="ru" class="on">RU</button>
+<button type="button" data-lang="kz">KZ</button>
+<button type="button" data-lang="en">EN</button>
+</div>
+<button type="button" class="cab-btn" id="openClientCab" data-i18n="btn_cabinet">Кабинет</button>
+</div>
+</div></header>
 
 <div class="hero" id="top"><div class="w">
-<h1>Будь <span>непобедим</span></h1>
-<p>Современные залы, более 20 видов групповых тренировок и тренеры, которые ведут к результату. Запись на занятие — за три шага.</p>
-<a class="btn" href="#join">Пробное занятие</a><a class="btn o" href="#classes">Расписание</a>
-<div class="stats"><div><b>20+</b><small>видов групповых программ</small></div><div><b>06:00–23:00</b><small>открыто ежедневно</small></div><div><b>QR</b><small>вход без ресепшн</small></div><div><b>24/7</b><small>запись онлайн</small></div></div>
+<h1 data-i18n="hero_title">Будь <span>непобедим</span></h1>
+<p data-i18n="hero_sub">Тренажёрный зал, бассейн, йога, пилатес и более 20 групповых программ в Алматы. Онлайн-запись и вход по QR-коду.</p>
+<div class="hero-btns">
+<button type="button" class="btn" id="buyHeroBtn" data-i18n="btn_buy">Купить абонемент</button>
+<a class="btn o" href="#join" data-i18n="btn_trial">Пробное занятие</a>
+<a class="btn o" href="#classes" data-i18n="btn_sched">Расписание</a>
+</div>
+<div class="stats">
+<div><b>20+</b><small data-i18n="stat_1">видов программ</small></div>
+<div><b>25 м</b><small data-i18n="stat_2">бассейн и сауна</small></div>
+<div><b>QR</b><small data-i18n="stat_3">вход по камере</small></div>
+<div><b>06:00–23:00</b><small data-i18n="stat_4">ежедневно</small></div>
+</div>
 </div></div>
 
+<section id="services"><div class="w">
+<h2 data-i18n="sec_services">Услуги клуба</h2>
+<p class="sub" data-i18n="sec_services_sub">Всё для силы, выносливости и восстановления под одной крышей.</p>
+<div class="grid">
+<div class="card"><h3>Тренажёрный зал</h3><p>Профессиональные силовые и кардио-зоны, свободные веса, зона функционального тренинга.</p></div>
+<div class="card"><h3>Групповые занятия</h3><p>Кроссфит, Bootcamp, интервальное кардио, круговые тренировки в мини-группах.</p></div>
+<div class="card"><h3>Йога и пилатес</h3><p>Хатха-йога, растяжка, укрепление корпуса и восстановление после нагрузок.</p></div>
+<div class="card"><h3>Бассейн 25 м</h3><p>4 дорожки с озоновой очисткой воды, аквааэробика, финская сауна и хамам.</p></div>
+</div>
+</div></section>
+
+<section id="gallery" class="alt"><div class="w">
+<h2 data-i18n="sec_gallery">Галерея клуба</h2>
+<p class="sub" data-i18n="sec_gallery_sub">Пространство, оборудование и атмосфера тренировок.</p>
+<div class="grid">
+<div class="card gal-card"><div class="gal-pic gal-1">Тренажёрный зал · 900 м²</div><div class="cap">Стойки для приседа, гантельный ряд до 50 кг, кардиолиния с панорамными окнами.</div></div>
+<div class="card gal-card"><div class="gal-pic gal-2">Бассейн и SPA-зона</div><div class="cap">25-метровый бассейн, температура воды +28 °C, сауна и зона отдыха.</div></div>
+<div class="card gal-card"><div class="gal-pic gal-3">Зона кроссфита и Bootcamp</div><div class="cap">Гребные тренажёры, турники, сани, канаты и амортизирующее покрытие.</div></div>
+<div class="card gal-card"><div class="gal-pic gal-4">Студия йоги и пилатеса</div><div class="cap">Тёплое освещение, коврики, роллы, реформеры для пилатеса и тишина.</div></div>
+</div>
+</div></section>
+
 <section id="classes"><div class="w">
-<h2>Расписание</h2><p class="sub">Выберите день и запишитесь. Свободные места обновляются сразу.</p>
+<h2 data-i18n="sec_classes">Онлайн-запись на тренировку</h2>
+<p class="sub" data-i18n="sec_classes_sub">Выберите день и запишитесь в один клик — бронь появится в вашем личном кабинете.</p>
 <div class="tabs" id="tabs"></div><div id="sched"></div>
 </div></section>
 
-<section id="plans" style="background:var(--card)"><div class="w">
-<h2>Тарифы</h2><p class="sub">Без скрытых платежей. Студентам — скидка 20%.</p>
+<section id="plans" class="alt"><div class="w">
+<h2 data-i18n="sec_plans">Тарифы и абонементы</h2>
+<p class="sub" data-i18n="sec_plans_sub">Оформление и онлайн-оплата за минуту. Действуют скидки по промокоду.</p>
 <div class="grid">
-<div class="card plan"><h3>Базовый</h3><div class="price">15 000 ₸ <small>/ мес</small></div><ul><li>Тренажёрный зал</li><li>Раздевалки и душ</li></ul><a class="btn" href="#join">Выбрать</a></div>
-<div class="card plan hot"><h3>Стандарт</h3><div class="price">25 000 ₸ <small>/ мес</small></div><ul><li>Зал + групповые занятия</li><li>Запись в приложении</li><li>Лист ожидания</li></ul><a class="btn" href="#join">Выбрать</a></div>
-<div class="card plan"><h3>Премиум</h3><div class="price">40 000 ₸ <small>/ мес</small></div><ul><li>Всё из «Стандарт»</li><li>2 персональные тренировки</li><li>Сауна</li></ul><a class="btn" href="#join">Выбрать</a></div>
-</div></div></section>
+<div class="card plan"><h3>Базовый</h3><div class="price">15 000 ₸ <small>/ мес</small></div><ul><li>Тренажёрный зал</li><li>Раздевалки и душ</li></ul><button type="button" class="btn buy-plan" data-plan="Базовый" data-price="15000">Купить абонемент</button></div>
+<div class="card plan hot"><h3>Стандарт</h3><div class="price">25 000 ₸ <small>/ мес</small></div><ul><li>Зал + групповые + йога и пилатес</li><li>Запись онлайн</li><li>Лист ожидания</li></ul><button type="button" class="btn buy-plan" data-plan="Стандарт" data-price="25000">Купить абонемент</button></div>
+<div class="card plan"><h3>Премиум</h3><div class="price">40 000 ₸ <small>/ мес</small></div><ul><li>Всё из «Стандарт» + бассейн</li><li>2 персональные тренировки</li><li>Сауна и заморозка</li></ul><button type="button" class="btn buy-plan" data-plan="Премиум" data-price="40000">Купить абонемент</button></div>
+</div>
+</div></section>
 
-<section id="trainers"><div class="w">
-<h2>Тренеры</h2><p class="sub">Нажмите на тренера, чтобы открыть его личный кабинет.</p>
+<section id="promos"><div class="w">
+<h2 data-i18n="sec_promos">Акции и скидки</h2>
+<p class="sub" data-i18n="sec_promos_sub">Нажмите на промокод, чтобы скопировать и применить его при оплате.</p>
+<div class="grid">
+<div class="card"><span class="badge">Скидка −20%</span><h3>Студентам</h3><p>При оплате по промокоду <b>STUDENT20</b> и студенческому билету на первом визите.</p></div>
+<div class="card"><span class="badge">Скидка −15%</span><h3>Приведи друга</h3><p>Скидка 15% вам и другу по промокоду <b>FRIEND15</b> на первый месяц.</p></div>
+<div class="card"><span class="badge">Выгода −25%</span><h3>Годовой абонемент</h3><p>При оплате на 12 месяцев — промокод <b>YEAR25</b> и 30 дней заморозки в подарок.</p></div>
+</div>
+</div></section>
+
+<section id="trainers" class="alt"><div class="w">
+<h2 data-i18n="sec_trainers">Тренеры</h2>
+<p class="sub" data-i18n="sec_trainers_sub">Нажмите на тренера, чтобы открыть его личный кабинет.</p>
 <div class="grid">
 <button type="button" class="card trainer-card" data-trainer="kanat"><h3>Матназаров Канат</h3><p>Кроссфит, функциональный тренинг</p><span class="go">Открыть кабинет →</span></button>
 <button type="button" class="card trainer-card" data-trainer="beknur"><h3>Турганбек Бекнур</h3><p>Силовые тренировки, персональные программы</p><span class="go">Открыть кабинет →</span></button>
 <button type="button" class="card trainer-card" data-trainer="bakdaulet"><h3>Сейлхас Бакдаулет</h3><p>Кардио, Bootcamp, групповые программы</p><span class="go">Открыть кабинет →</span></button>
-</div></div></section>
+</div>
+</div></section>
 
-<section id="app"><div class="w"><div class="app">
+<section id="calc"><div class="w">
+<h2 data-i18n="sec_calc">Калькуляторы здоровья</h2>
+<p class="sub" data-i18n="sec_calc_sub">Рассчитайте индекс массы тела (ИМТ) и суточную норму калорий.</p>
+<div class="calc-grid">
+<div class="card">
+<h3>Калькулятор ИМТ</h3>
+<div style="display:grid;gap:8px;margin-top:10px">
+<input id="bmiH" type="number" placeholder="Рост (см), например 175" min="100" max="240">
+<input id="bmiW" type="number" placeholder="Вес (кг), например 72" min="30" max="250">
+<button type="button" class="btn sm" id="bmiBtn">Рассчитать ИМТ</button>
+</div>
+<div class="calc-res" id="bmiOut">Введите рост и вес</div>
+</div>
+<div class="card">
+<h3>Калькулятор калорий</h3>
+<div style="display:grid;gap:8px;margin-top:10px">
+<select id="calSex"><option value="5">Мужчина</option><option value="-161">Женщина</option></select>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+<input id="calAge" type="number" placeholder="Возраст" value="25">
+<input id="calH" type="number" placeholder="Рост см" value="175">
+<input id="calW" type="number" placeholder="Вес кг" value="72">
+</div>
+<select id="calAct">
+<option value="1.2">Минимальная активность</option>
+<option value="1.375" selected>Тренировки 2–3 раза/нед</option>
+<option value="1.55">Тренировки 4–5 раз/нед</option>
+<option value="1.725">Интенсивно каждый день</option>
+</select>
+<select id="calGoal">
+<option value="-400">Похудение (−400 ккал)</option>
+<option value="0" selected>Поддержание веса</option>
+<option value="350">Набор массы (+350 ккал)</option>
+</select>
+<button type="button" class="btn sm" id="calBtn">Рассчитать норму</button>
+</div>
+<div class="calc-res" id="calOut">Нажмите «Рассчитать норму»</div>
+</div>
+</div>
+</div></section>
+
+<section id="app" class="alt"><div class="w"><div class="app">
 <button type="button" class="qr-btn" id="qrOpen" aria-label="Открыть камеру для сканирования QR-кода"><div class="qr" aria-hidden="true"></div><small>Нажмите для камеры</small></button>
-<div><h2 style="margin:0 0 6px">Вход по QR-коду</h2><p style="margin:0 0 12px;color:#cfcfca;max-width:520px">Нажмите на QR-код, наведите камеру на код на входе и тренируйтесь. Запись на занятия, история посещений и уведомления — в одном месте.</p><button type="button" class="btn" id="qrOpenBtn">Сканировать QR</button></div>
+<div><h2 style="margin:0 0 6px" data-i18n="sec_qr">Вход по QR-коду</h2><p style="margin:0 0 12px;color:#cfcfca;max-width:520px">Нажмите на QR-код или кнопку ниже, чтобы открыть камеру и отсканировать код на входе в клуб.</p><button type="button" class="btn" id="qrOpenBtn">Сканировать QR</button></div>
 </div></div></section>
 
-<section id="join" style="background:var(--card)"><div class="w">
-<h2>Записаться на пробное</h2><p class="sub">Оставьте контакты — администратор свяжется с вами.</p>
-<form id="f"><input id="nm" placeholder="Имя" required><input id="ph" placeholder="Телефон" inputmode="tel" required>
+<section id="reviews"><div class="w">
+<h2 data-i18n="sec_reviews">Отзывы клиентов</h2>
+<p class="sub">Что говорят участники FitClub.</p>
+<div class="grid" id="revList">
+<div class="card"><h3>Айгерим Т. · ★ 5.0</h3><p>«Хожу на йогу и в бассейн уже полгода. Чистые раздевалки, удобная запись через сайт и вход по QR.»</p></div>
+<div class="card"><h3>Данияр М. · ★ 5.0</h3><p>«Тренируюсь с Канатом на кроссфите — за 3 месяца заметно выросла выносливость. Зал просторный.»</p></div>
+<div class="card"><h3>Алина К. · ★ 4.9</h3><p>«Взяла тариф Стандарт со студенческой скидкой 20%. Групповые у Бакдаулета — топ!»</p></div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3 style="margin-bottom:8px">Оставить отзыв</h3>
+<div style="display:grid;gap:8px;max-width:440px">
+<input id="revName" placeholder="Ваше имя">
+<textarea id="revText" rows="2" placeholder="Ваш отзыв о клубе"></textarea>
+<button type="button" class="btn sm" id="revBtn">Добавить отзыв</button>
+</div>
+</div>
+</div></section>
+
+<section id="faq" class="alt"><div class="w">
+<h2 data-i18n="sec_faq">Частые вопросы</h2>
+<div class="faq-item"><button type="button" class="faq-q">Есть ли заморозка абонемента? <span>+</span></button><div class="faq-a">Да, в тарифе «Премиум» доступно до 30 дней бесплатной заморозки через личный кабинет или администратора.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">Как получить студенческую скидку 20%? <span>+</span></button><div class="faq-a">Введите промокод STUDENT20 при покупке абонемента и покажите студенческий билет на первом посещении.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">Что нужно взять с собой в бассейн? <span>+</span></button><div class="faq-a">Купальный костюм, шапочку и тапочки. Полотенца выдаются на ресепшн бесплатно.</div></div>
+<div class="faq-item"><button type="button" class="faq-q">Как работает вход по QR-коду? <span>+</span></button><div class="faq-a">Нажмите на QR-код на сайте, наведите камеру на табличку у турникета — проход откроется автоматически.</div></div>
+</div></section>
+
+<section id="join"><div class="w">
+<h2 data-i18n="sec_join">Записаться на пробное</h2>
+<p class="sub">Оставьте контакты — администратор свяжется с вами и подберёт удобное время.</p>
+<form id="f" class="lead-form"><input id="nm" placeholder="Имя" required><input id="ph" placeholder="Телефон" inputmode="tel" required>
 <select id="pl"><option>Базовый</option><option selected>Стандарт</option><option>Премиум</option></select>
 <button class="btn" type="submit">Отправить заявку</button></form><p id="msg" role="status"></p>
+</div></section>
+
+<section id="contacts" class="alt"><div class="w">
+<h2 data-i18n="sec_contacts">Контакты</h2>
+<p class="sub">Ждём вас каждый день с 06:00 до 23:00.</p>
+<div class="contacts-grid">
+<div class="card">
+<h3>FitClub Алматы</h3>
+<p style="margin-top:6px"><b>Адрес:</b> г. Алматы, пр. Аль-Фараби, 77/7</p>
+<p style="margin-top:4px"><b>Телефон:</b> <a href="tel:+77273001020" style="color:var(--acc);font-weight:700">+7 (727) 300-10-20</a></p>
+<p style="margin-top:4px"><b>Email:</b> info@fitclub.kz</p>
+<div class="soc">
+<a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+<a href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+</div>
+</div>
+<div class="map-box">
+<div>
+<div style="font-size:.8rem;opacity:.75">КАРТА ПРОЕЗДА</div>
+<div style="font-size:1.15rem;font-weight:800;margin-top:4px">пр. Аль-Фараби, 77/7 · Алматы</div>
+<div style="font-size:.85rem;opacity:.85;margin-top:4px">Бесплатная парковка на 80 мест · 5 мин от Esentai</div>
+</div>
+<a class="btn sm" href="https://maps.google.com/?q=Almaty+Al-Farabi+77" target="_blank" rel="noopener" style="align-self:flex-start">Открыть на карте</a>
+</div>
+</div>
 </div></section>
 
 <footer><div class="w">© 2026 FitClub · Алматы, Казахстан · Учебный проект по курсу Design Patterns</div></footer>
@@ -122,9 +320,45 @@ footer{background:var(--hero);color:#a9a9a4;padding:26px 0;font-size:.85rem;text
 <h3 id="cabName" style="margin:0 28px 4px 0;font-size:1.3rem"></h3>
 <p id="cabRole" style="margin:0;color:var(--muted)"></p>
 <div class="cab-meta" id="cabMeta"></div>
-<strong style="font-size:.9rem">Ближайшие тренировки и услуги:</strong>
+<strong style="font-size:.9rem">График и программы:</strong>
 <ul class="cab-list" id="cabList"></ul>
-<a href="#join" class="btn" id="cabBook" style="width:100%;text-align:center">Записаться к тренеру</a>
+<strong style="font-size:.9rem">Записанные клиенты (сегодня):</strong>
+<ul class="cab-list" id="cabClients"></ul>
+<a href="#join" class="btn" id="cabBook" style="width:100%">Записаться к тренеру</a>
+</div>
+</div>
+
+<div class="modal" id="clientModal" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+<div class="modal-box">
+<button type="button" class="modal-close" id="clClose" aria-label="Закрыть">×</button>
+<h3 id="clTitle" style="margin:0 28px 8px 0">Личный кабинет клиента</h3>
+<div id="clBody"></div>
+</div>
+</div>
+
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+<div class="modal-box">
+<button type="button" class="modal-close" id="payClose" aria-label="Закрыть">×</button>
+<h3 id="payTitle" style="margin:0 28px 6px 0">Покупка абонемента</h3>
+<p id="payPlanInfo" style="margin:0 0 12px;color:var(--muted);font-size:.9rem"></p>
+<form id="payForm" style="display:grid;gap:9px">
+<select id="paySelect">
+<option value="Базовый|15000">Базовый — 15 000 ₸ / мес</option>
+<option value="Стандарт|25000" selected>Стандарт — 25 000 ₸ / мес</option>
+<option value="Премиум|40000">Премиум — 40 000 ₸ / мес</option>
+</select>
+<input id="payPromo" placeholder="Промокод (STUDENT20, FRIEND15, YEAR25)">
+<input id="payName" placeholder="Ваше имя" required>
+<input id="payPhone" placeholder="Телефон" inputmode="tel" required>
+<select id="payMethod">
+<option>Kaspi QR</option>
+<option>Банковская карта (Visa / Mastercard)</option>
+<option>Apple Pay / Google Pay</option>
+</select>
+<div class="calc-res" id="payTotal" style="margin-top:2px">Итого к оплате: 25 000 ₸</div>
+<button type="submit" class="btn">Оплатить онлайн</button>
+</form>
+<p id="payMsg" style="margin:10px 0 0;font-weight:700;color:var(--acc)"></p>
 </div>
 </div>
 
@@ -139,36 +373,66 @@ footer{background:var(--hero);color:#a9a9a4;padding:26px 0;font-size:.85rem;text
 </div>
 </div>
 
+<button type="button" class="chat-fab" id="chatFab">💬 Консультант</button>
+<div class="chat-box" id="chatBox">
+<div class="chat-hd"><span>Консультант FitClub</span><button type="button" id="chatClose" style="background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer">×</button></div>
+<div class="chat-msgs" id="chatMsgs"><div class="cm bot">Здравствуйте! Подскажу по тарифам, бассейну, тренерам и скидкам.</div></div>
+<div class="chat-quick">
+<button type="button" data-q="Какие цены?">Цены</button>
+<button type="button" data-q="Есть бассейн?">Бассейн</button>
+<button type="button" data-q="Какие скидки?">Скидки</button>
+<button type="button" data-q="Где вы находитесь?">Адрес</button>
+</div>
+<form class="chat-in" id="chatForm"><input id="chatInput" placeholder="Напишите вопрос…"><button type="submit">→</button></form>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <script>
 (function(){
+var i18n={
+ ru:{nav_services:"Услуги",nav_classes:"Занятия",nav_plans:"Тарифы",nav_trainers:"Тренеры",nav_calc:"Калькуляторы",nav_contacts:"Контакты",btn_cabinet:"Кабинет",hero_title:'Будь <span>непобедим</span>',hero_sub:"Тренажёрный зал, бассейн, йога, пилатес и более 20 групповых программ в Алматы. Онлайн-запись и вход по QR-коду.",btn_buy:"Купить абонемент",btn_trial:"Пробное занятие",btn_sched:"Расписание",stat_1:"видов программ",stat_2:"бассейн и сауна",stat_3:"вход по камере",stat_4:"ежедневно",sec_services:"Услуги клуба",sec_gallery:"Галерея клуба",sec_classes:"Онлайн-запись на тренировку",sec_plans:"Тарифы и абонементы",sec_promos:"Акции и скидки",sec_trainers:"Тренеры",sec_calc:"Калькуляторы здоровья",sec_qr:"Вход по QR-коду",sec_reviews:"Отзывы клиентов",sec_faq:"Частые вопросы",sec_join:"Записаться на пробное",sec_contacts:"Контакты"},
+ kz:{nav_services:"Қызметтер",nav_classes:"Сабақтар",nav_plans:"Тарифтер",nav_trainers:"Жаттықтырушылар",nav_calc:"Калькуляторлар",nav_contacts:"Байланыс",btn_cabinet:"Кабинет",hero_title:'Жеңілмес <span>бол</span>',hero_sub:"Алматыдағы жаттығу залы, бассейн, йога, пилатес және 20-дан астам топтық бағдарлама. Онлайн жазылу және QR-кодпен кіру.",btn_buy:"Абонемент алу",btn_trial:"Сынақ сабағы",btn_sched:"Кесте",stat_1:"бағдарлама түрі",stat_2:"бассейн және сауна",stat_3:"камера арқылы кіру",stat_4:"күн сайын",sec_services:"Клуб қызметтері",sec_gallery:"Клуб галереясы",sec_classes:"Онлайн жаттығуға жазылу",sec_plans:"Тарифтер мен абонементтер",sec_promos:"Акциялар мен жеңілдіктер",sec_trainers:"Жаттықтырушылар",sec_calc:"Денсаулық калькуляторлары",sec_qr:"QR-кодпен кіру",sec_reviews:"Клиенттер пікірі",sec_faq:"Жиі қойылатын сұрақтар",sec_join:"Сынақ сабағына жазылу",sec_contacts:"Байланыс"},
+ en:{nav_services:"Services",nav_classes:"Classes",nav_plans:"Plans",nav_trainers:"Trainers",nav_calc:"Calculators",nav_contacts:"Contacts",btn_cabinet:"Account",hero_title:'Be <span>Unstoppable</span>',hero_sub:"Gym, 25m pool, yoga, pilates, and 20+ group classes in Almaty. Online booking and QR check-in.",btn_buy:"Buy membership",btn_trial:"Free trial",btn_sched:"Schedule",stat_1:"programs",stat_2:"pool & sauna",stat_3:"QR camera entry",stat_4:"daily hours",sec_services:"Club Services",sec_gallery:"Club Gallery",sec_classes:"Online Class Booking",sec_plans:"Memberships & Plans",sec_promos:"Deals & Discounts",sec_trainers:"Trainers",sec_calc:"Health Calculators",sec_qr:"QR Check-In",sec_reviews:"Member Reviews",sec_faq:"FAQ",sec_join:"Book a Free Trial",sec_contacts:"Contacts"}
+};
+document.querySelectorAll(".lang-sw button").forEach(function(b){
+ b.onclick=function(){
+  var l=b.getAttribute("data-lang"),d=i18n[l]||i18n.ru;
+  document.querySelectorAll(".lang-sw button").forEach(function(x){x.classList.toggle("on",x===b)});
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.innerHTML=d[k]});
+ };
+});
+
 var days=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
 var data={
  "Пн":[["07:00","Кардио","Сейлхас Бакдаулет",4],["18:30","Кроссфит","Матназаров Канат",2],["20:00","Bootcamp","Сейлхас Бакдаулет",0]],
  "Вт":[["08:00","Функционал","Матназаров Канат",6],["19:00","Силовая","Турганбек Бекнур",3]],
- "Ср":[["07:00","Кардио","Сейлхас Бакдаулет",5],["18:00","Bootcamp","Сейлхас Бакдаулет",1],["19:30","Кроссфит","Матназаров Канат",4]],
+ "Ср":[["07:00","Йога / Пилатес","Сейлхас Бакдаулет",5],["18:00","Bootcamp","Сейлхас Бакдаулет",1],["19:30","Кроссфит","Матназаров Канат",4]],
  "Чт":[["09:00","Функционал","Матназаров Канат",8],["19:00","Силовая","Турганбек Бекнур",2]],
  "Пт":[["18:00","Кроссфит","Матназаров Канат",3],["19:30","Кардио","Сейлхас Бакдаулет",7]],
  "Сб":[["10:00","Bootcamp","Сейлхас Бакдаулет",5],["11:30","Силовая","Турганбек Бекнур",6]],
- "Вс":[["11:00","Восстановление","Турганбек Бекнур",9]]};
+ "Вс":[["11:00","Бассейн / Восстановление","Турганбек Бекнур",9]]};
 var trainers={
- kanat:{name:"Матназаров Канат",role:"Кроссфит, функциональный тренинг",tags:["Стаж: 6 лет","Группы и персонально","Зал: Кроссфит-зона"],items:["Пн 18:30 · Кроссфит","Вт 08:00 · Функционал","Ср 19:30 · Кроссфит","Персональная программа по выносливости"]},
- beknur:{name:"Турганбек Бекнур",role:"Силовые тренировки, персональные программы",tags:["Стаж: 5 лет","Набор массы и силы","Зал: Тренажёрный"],items:["Вт 19:00 · Силовая","Чт 19:00 · Силовая","Сб 11:30 · Силовая","Индивидуальный план питания и нагрузок"]},
- bakdaulet:{name:"Сейлхас Бакдаулет",role:"Кардио, Bootcamp, групповые программы",tags:["Стаж: 4 года","Снижение веса","Зал: Групповой"],items:["Пн 07:00 · Кардио","Ср 18:00 · Bootcamp","Пт 19:30 · Кардио","Круговые жиросжигающие тренировки"]}
+ kanat:{name:"Матназаров Канат",role:"Кроссфит, функциональный тренинг",tags:["Стаж: 6 лет","Группы и персонально","Зал: Кроссфит-зона"],items:["Пн 18:30 · Кроссфит","Вт 08:00 · Функционал","Ср 19:30 · Кроссфит","Пт 18:00 · Кроссфит"],clients:["Данияр М. (18:30)","Аружан Б. (19:30)","Ернар С. (персонально)"]},
+ beknur:{name:"Турганбек Бекнур",role:"Силовые тренировки, персональные программы",tags:["Стаж: 5 лет","Набор массы и силы","Зал: Тренажёрный"],items:["Вт 19:00 · Силовая","Чт 19:00 · Силовая","Сб 11:30 · Силовая","Вс 11:00 · Восстановление"],clients:["Тимур А. (19:00)","Мадина К. (11:30)","Нурлан О. (персонально)"]},
+ bakdaulet:{name:"Сейлхас Бакдаулет",role:"Кардио, Bootcamp, групповые программы",tags:["Стаж: 4 года","Снижение веса","Зал: Групповой"],items:["Пн 07:00 · Кардио","Пн 20:00 · Bootcamp","Ср 18:00 · Bootcamp","Пт 19:30 · Кардио"],clients:["Алина К. (07:00)","Сауле Ж. (18:00)","Айдос Р. (20:00)"]}
 };
-var booked={},cur=days[0];
-var tabs=document.getElementById("tabs"),box=document.getElementById("sched");
+
+var booked=JSON.parse(localStorage.getItem("fc_booked")||"{}");
+var clientProfile=JSON.parse(localStorage.getItem("fc_client")||"null");
+var cur=days[0],tabs=document.getElementById("tabs"),box=document.getElementById("sched");
 function draw(){
  tabs.innerHTML="";
  days.forEach(function(d){var b=document.createElement("button");b.textContent=d;b.className=d===cur?"on":"";b.onclick=function(){cur=d;draw()};tabs.appendChild(b)});
  box.innerHTML="";
  data[cur].forEach(function(c,i){
-  var k=cur+i,left=c[3]-(booked[k]?1:0),r=document.createElement("div");r.className="row";
+  var k=cur+"_"+i,left=c[3]-(booked[k]?1:0),r=document.createElement("div");r.className="row";
   r.innerHTML='<div class="t">'+c[0]+'</div><div class="n">'+c[1]+'<small>'+c[2]+' · мест: '+left+'</small></div>';
   var b=document.createElement("button");b.className="btn"+(booked[k]?" done":"");
   b.textContent=booked[k]?"Вы записаны":(left>0?"Записаться":"Лист ожидания");
-  b.onclick=function(){booked[k]=!booked[k];draw()};
-  if(!booked[k]&&c[3]===0){b.textContent="Лист ожидания"}
+  b.onclick=function(){
+   if(booked[k]){delete booked[k]}else{booked[k]=cur+" "+c[0]+" · "+c[1]+" ("+c[2]+")"}
+   localStorage.setItem("fc_booked",JSON.stringify(booked));draw();
+  };
   r.appendChild(b);box.appendChild(r)});
 }
 draw();
@@ -176,14 +440,15 @@ draw();
 var cabModal=document.getElementById("cabModal");
 document.querySelectorAll(".trainer-card").forEach(function(btn){
  btn.addEventListener("click",function(){
-  var t=trainers[btn.getAttribute("data-trainer")];
-  if(!t)return;
+  var t=trainers[btn.getAttribute("data-trainer")];if(!t)return;
   document.getElementById("cabName").textContent=t.name;
   document.getElementById("cabRole").textContent=t.role;
   var meta=document.getElementById("cabMeta");meta.innerHTML="";
   t.tags.forEach(function(x){var s=document.createElement("span");s.className="cab-tag";s.textContent=x;meta.appendChild(s)});
   var list=document.getElementById("cabList");list.innerHTML="";
   t.items.forEach(function(x){var li=document.createElement("li");li.textContent=x;list.appendChild(li)});
+  var cl=document.getElementById("cabClients");cl.innerHTML="";
+  t.clients.forEach(function(x){var li=document.createElement("li");li.textContent=x;cl.appendChild(li)});
   cabModal.classList.add("open");
  });
 });
@@ -191,57 +456,121 @@ document.getElementById("cabClose").onclick=function(){cabModal.classList.remove
 document.getElementById("cabBook").onclick=function(){cabModal.classList.remove("open");document.getElementById("pl").value="Премиум"};
 cabModal.addEventListener("click",function(e){if(e.target===cabModal)cabModal.classList.remove("open")});
 
+var clientModal=document.getElementById("clientModal");
+function renderClientCab(){
+ var body=document.getElementById("clBody"),items=Object.values(booked);
+ if(!clientProfile){
+  body.innerHTML='<p style="color:var(--muted);font-size:.9rem">Войдите по имени и телефону, чтобы видеть абонемент и ваши записи.</p><form id="clLogin" style="display:grid;gap:9px"><input id="clNm" placeholder="Ваше имя" required><input id="clPh" placeholder="Телефон" inputmode="tel" required><button type="submit" class="btn">Войти в кабинет</button></form>';
+  document.getElementById("clLogin").onsubmit=function(e){
+   e.preventDefault();
+   clientProfile={name:document.getElementById("clNm").value.trim(),phone:document.getElementById("clPh").value.trim(),plan:"Пробный / Без абонемента"};
+   localStorage.setItem("fc_client",JSON.stringify(clientProfile));renderClientCab();
+  };
+  return;
+ }
+ var html='<div class="cab-meta"><span class="cab-tag">'+clientProfile.name+'</span><span class="cab-tag">'+clientProfile.phone+'</span><span class="cab-tag" style="color:var(--acc);font-weight:700">'+clientProfile.plan+'</span></div>';
+ html+='<strong style="font-size:.9rem">Ваши записи на тренировки:</strong>';
+ if(items.length){html+='<ul class="cab-list">'+items.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'}
+ else{html+='<p style="color:var(--muted);font-size:.88rem">Пока нет записей. Выберите тренировку в расписании.</p>'}
+ html+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn sm" id="clBuyBtn">Купить / сменить тариф</button><button type="button" class="btn sm o" id="clLogout">Выйти</button></div>';
+ body.innerHTML=html;
+ document.getElementById("clBuyBtn").onclick=function(){clientModal.classList.remove("open");openPay("Стандарт",25000)};
+ document.getElementById("clLogout").onclick=function(){localStorage.removeItem("fc_client");clientProfile=null;renderClientCab()};
+}
+document.getElementById("openClientCab").onclick=function(){renderClientCab();clientModal.classList.add("open")};
+document.getElementById("clClose").onclick=function(){clientModal.classList.remove("open")};
+clientModal.addEventListener("click",function(e){if(e.target===clientModal)clientModal.classList.remove("open")});
+
+var payModal=document.getElementById("payModal"),paySelect=document.getElementById("paySelect"),payPromo=document.getElementById("payPromo"),payTotal=document.getElementById("payTotal"),payMsg=document.getElementById("payMsg");
+var promos={STUDENT20:0.20,FRIEND15:0.15,YEAR25:0.25};
+function updatePayTotal(){
+ var parts=paySelect.value.split("|"),base=+parts[1],code=payPromo.value.trim().toUpperCase(),disc=promos[code]||0;
+ var total=Math.round(base*(1-disc));
+ payTotal.textContent=disc?("Итого со скидкой "+Math.round(disc*100)+"%: "+total.toLocaleString("ru-RU")+" ₸"):("Итого к оплате: "+total.toLocaleString("ru-RU")+" ₸");
+}
+function openPay(plan){
+ for(var i=0;i<paySelect.options.length;i++){if(paySelect.options[i].value.indexOf(plan+"|")===0){paySelect.selectedIndex=i;break}}
+ if(clientProfile){document.getElementById("payName").value=clientProfile.name;document.getElementById("payPhone").value=clientProfile.phone}
+ payMsg.textContent="";updatePayTotal();payModal.classList.add("open");
+}
+document.getElementById("buyHeroBtn").onclick=function(){openPay("Стандарт")};
+document.querySelectorAll(".buy-plan").forEach(function(b){b.onclick=function(){openPay(b.getAttribute("data-plan"))}});
+paySelect.onchange=updatePayTotal;payPromo.oninput=updatePayTotal;
+document.getElementById("payClose").onclick=function(){payModal.classList.remove("open")};
+payModal.addEventListener("click",function(e){if(e.target===payModal)payModal.classList.remove("open")});
+document.getElementById("payForm").onsubmit=function(e){
+ e.preventDefault();
+ var plan=paySelect.value.split("|")[0],n=document.getElementById("payName").value.trim(),ph=document.getElementById("payPhone").value.trim();
+ clientProfile={name:n,phone:ph,plan:"Абонемент: "+plan};
+ localStorage.setItem("fc_client",JSON.stringify(clientProfile));
+ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:ph,plan:plan})}).catch(function(){});
+ payMsg.textContent="Оплата оформлена! Абонемент «"+plan+"» активен в вашем личном кабинете.";
+};
+
+document.getElementById("bmiBtn").onclick=function(){
+ var h=+document.getElementById("bmiH").value/100,w=+document.getElementById("bmiW").value,out=document.getElementById("bmiOut");
+ if(!h||!w){out.textContent="Укажите рост и вес";return}
+ var bmi=(w/(h*h)).toFixed(1),cat=bmi<18.5?"Дефицит массы":(bmi<25?"Норма":(bmi<30?"Избыточный вес":"Ожирение"));
+ out.textContent="Ваш ИМТ: "+bmi+" ("+cat+")";
+};
+document.getElementById("calBtn").onclick=function(){
+ var s=+document.getElementById("calSex").value,a=+document.getElementById("calAge").value,h=+document.getElementById("calH").value,w=+document.getElementById("calW").value,act=+document.getElementById("calAct").value,g=+document.getElementById("calGoal").value;
+ if(!a||!h||!w){document.getElementById("calOut").textContent="Заполните все поля";return}
+ var kcal=Math.round((10*w+6.25*h-5*a+s)*act+g);
+ document.getElementById("calOut").textContent="Ваша норма: ~"+kcal+" ккал / день";
+};
+
+document.querySelectorAll(".faq-q").forEach(function(q){q.onclick=function(){q.parentElement.classList.toggle("open")}});
+document.getElementById("revBtn").onclick=function(){
+ var n=document.getElementById("revName").value.trim(),t=document.getElementById("revText").value.trim();
+ if(!n||!t)return;
+ var c=document.createElement("div");c.className="card";
+ c.innerHTML="<h3></h3><p></p>";
+ c.querySelector("h3").textContent=n+" · ★ 5.0";c.querySelector("p").textContent="«"+t+"»";
+ document.getElementById("revList").prepend(c);
+ document.getElementById("revName").value="";document.getElementById("revText").value="";
+};
+
+var chatBox=document.getElementById("chatBox"),chatMsgs=document.getElementById("chatMsgs"),chatIn=document.getElementById("chatInput");
+function addMsg(txt,cls){var d=document.createElement("div");d.className="cm "+cls;d.textContent=txt;chatMsgs.appendChild(d);chatMsgs.scrollTop=chatMsgs.scrollHeight}
+function botReply(q){
+ var s=q.toLowerCase(),a="Спасибо за вопрос! Оставьте заявку в форме ниже, и администратор перезвонит в течение 10 минут.";
+ if(s.indexOf("цен")>-1||s.indexOf("тариф")>-1)a="Тарифы: Базовый — 15 000 ₸, Стандарт — 25 000 ₸, Премиум (с бассейном) — 40 000 ₸.";
+ else if(s.indexOf("бассейн")>-1)a="Бассейн 25 м (4 дорожки, +28 °C, сауна и хамам) входит в тариф Премиум.";
+ else if(s.indexOf("скид")>-1||s.indexOf("акц")>-1)a="Промокоды: STUDENT20 (−20% студентам), FRIEND15 (−15% с другом), YEAR25 (−25% на год).";
+ else if(s.indexOf("адрес")>-1||s.indexOf("где")>-1)a="Мы находимся по адресу: г. Алматы, пр. Аль-Фараби, 77/7. Работаем с 06:00 до 23:00.";
+ setTimeout(function(){addMsg(a,"bot")},250);
+}
+document.getElementById("chatFab").onclick=function(){chatBox.classList.toggle("open")};
+document.getElementById("chatClose").onclick=function(){chatBox.classList.remove("open")};
+document.querySelectorAll(".chat-quick button").forEach(function(b){b.onclick=function(){var q=b.getAttribute("data-q");addMsg(q,"me");botReply(q)}});
+document.getElementById("chatForm").onsubmit=function(e){e.preventDefault();var v=chatIn.value.trim();if(!v)return;addMsg(v,"me");chatIn.value="";botReply(v)};
+
 var qrModal=document.getElementById("qrModal"),qrVideo=document.getElementById("qrVideo"),qrCanvas=document.getElementById("qrCanvas"),qrStatus=document.getElementById("qrStatus");
 var stream=null,raf=0,detector=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;
-function stopCam(){
- if(raf){cancelAnimationFrame(raf);raf=0}
- if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
- qrVideo.srcObject=null;
-}
-function onQrResult(val){
- stopCam();
- qrStatus.textContent="QR распознан: "+val;
-}
+function stopCam(){if(raf){cancelAnimationFrame(raf);raf=0}if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}qrVideo.srcObject=null}
+function onQrResult(val){stopCam();qrStatus.textContent="QR распознан: "+val}
 function scanTick(){
  if(!stream)return;
  if(qrVideo.readyState===qrVideo.HAVE_ENOUGH_DATA){
   var w=qrVideo.videoWidth,h=qrVideo.videoHeight;
   if(w&&h){
    qrCanvas.width=w;qrCanvas.height=h;
-   var ctx=qrCanvas.getContext("2d",{willReadFrequently:true});
-   ctx.drawImage(qrVideo,0,0,w,h);
+   var ctx=qrCanvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(qrVideo,0,0,w,h);
    if(detector){
-    detector.detect(qrCanvas).then(function(codes){
-     if(codes&&codes.length){onQrResult(codes[0].rawValue)}
-     else{raf=requestAnimationFrame(scanTick)}
-    }).catch(function(){raf=requestAnimationFrame(scanTick)});
-    return;
+    detector.detect(qrCanvas).then(function(codes){if(codes&&codes.length){onQrResult(codes[0].rawValue)}else{raf=requestAnimationFrame(scanTick)}}).catch(function(){raf=requestAnimationFrame(scanTick)});return;
    }
-   if(window.jsQR){
-    var img=ctx.getImageData(0,0,w,h);
-    var code=jsQR(img.data,w,h);
-    if(code&&code.data){onQrResult(code.data);return}
-   }
+   if(window.jsQR){var img=ctx.getImageData(0,0,w,h),code=jsQR(img.data,w,h);if(code&&code.data){onQrResult(code.data);return}}
   }
  }
  raf=requestAnimationFrame(scanTick);
 }
 function openQr(){
- qrModal.classList.add("open");
- qrStatus.textContent="Запускаю камеру…";
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  qrStatus.textContent="Камера недоступна в этом браузере. Используйте кнопку ниже.";
-  return;
- }
+ qrModal.classList.add("open");qrStatus.textContent="Запускаю камеру…";
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){qrStatus.textContent="Камера недоступна. Выберите фото ниже.";return}
  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})
- .then(function(s){
-  stream=s;qrVideo.srcObject=s;qrVideo.play();
-  qrStatus.textContent="Наведите камеру на QR-код клуба…";
-  raf=requestAnimationFrame(scanTick);
- })
- .catch(function(){
-  qrStatus.textContent="Нет доступа к камере. Разрешите камеру в настройках браузера или выберите фото ниже.";
- });
+ .then(function(s){stream=s;qrVideo.srcObject=s;qrVideo.play();qrStatus.textContent="Наведите камеру на QR-код клуба…";raf=requestAnimationFrame(scanTick)})
+ .catch(function(){qrStatus.textContent="Нет доступа к камере. Разрешите камеру или выберите фото ниже."});
 }
 document.getElementById("qrOpen").onclick=openQr;
 document.getElementById("qrOpenBtn").onclick=openQr;
@@ -253,11 +582,7 @@ document.getElementById("qrFile").addEventListener("change",function(e){
  img.onload=function(){
   qrCanvas.width=img.width;qrCanvas.height=img.height;
   var ctx=qrCanvas.getContext("2d");ctx.drawImage(img,0,0);
-  if(window.jsQR){
-   var d=ctx.getImageData(0,0,img.width,img.height);
-   var code=jsQR(d.data,img.width,img.height);
-   qrStatus.textContent=code&&code.data?("QR распознан: "+code.data):"QR-код на фото не найден";
-  }else{qrStatus.textContent="Фото загружено"}
+  if(window.jsQR){var d=ctx.getImageData(0,0,img.width,img.height),code=jsQR(d.data,img.width,img.height);qrStatus.textContent=code&&code.data?("QR распознан: "+code.data):"QR-код на фото не найден"}
   URL.revokeObjectURL(img.src);
  };
  img.src=URL.createObjectURL(file);
