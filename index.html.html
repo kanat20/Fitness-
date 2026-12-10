@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitClub — фитнес-клуб в Алматы</title>
+<style>
+:root{--bg:#f4f4f2;--card:#fff;--fg:#141414;--muted:#5f5f5a;--acc:#e4002b;--accfg:#fff;--line:rgba(20,20,20,.14);--hero:#111;--herofg:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--card:#181818;--fg:#f3f3f0;--muted:#a5a5a0;--line:rgba(255,255,255,.14);--hero:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--card:#181818;--fg:#f3f3f0;--muted:#a5a5a0;--line:rgba(255,255,255,.14);--hero:#000;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:var(--hero);color:var(--herofg)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:1.1rem}.logo b{color:var(--acc)}
+nav a{margin-left:16px;font-size:.85rem;opacity:.85}
+nav a:hover{opacity:1}
+.hero{background:var(--hero);color:var(--herofg);padding:64px 0 72px;background-image:linear-gradient(120deg,rgba(228,0,43,.35),transparent 55%)}
+.hero h1{font-size:clamp(2.2rem,8vw,4.6rem);line-height:1;margin:0 0 14px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{color:var(--acc)}
+.hero p{max-width:520px;color:#cfcfca;margin:0 0 24px}
+.btn{display:inline-block;background:var(--acc);color:var(--accfg);padding:12px 22px;border-radius:6px;font-weight:700;border:0;cursor:pointer;font-size:.95rem}
+.btn.o{background:transparent;border:1.5px solid currentColor;margin-left:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:36px}
+.stats div{border-left:3px solid var(--acc);padding-left:12px}
+.stats b{display:block;font-size:1.7rem}
+.stats small{color:#bdbdb8}
+section{padding:52px 0}
+h2{font-size:1.6rem;margin:0 0 6px;text-transform:uppercase;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.92rem}
+.trainer-card{text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.trainer-card:hover,.trainer-card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.trainer-card .go{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:700;color:var(--acc)}
+.plan .price{font-size:1.9rem;font-weight:900}.plan .price small{font-size:.8rem;color:var(--muted);font-weight:400}
+.plan.hot{border:2px solid var(--acc)}
+.plan ul{padding-left:18px;margin:10px 0 16px;color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.85rem}
+.tabs button.on{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .t{font-weight:800;min-width:56px}.row .n{flex:1}.row .n small{display:block;color:var(--muted)}
+.row .btn{padding:8px 14px;font-size:.82rem}.row .btn.done{background:#2e7d32}
+.row .btn:disabled{opacity:.55;cursor:not-allowed}
+.app{background:var(--hero);color:var(--herofg);border-radius:14px;padding:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.qr-btn{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:inherit;font:inherit}
+.qr{width:92px;height:92px;border-radius:8px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/23px 23px;border:6px solid #fff;transition:transform .15s}
+.qr-btn:hover .qr,.qr-btn:active .qr{transform:scale(1.04)}
+.qr-btn small{font-size:.75rem;color:#cfcfca}
+form{display:grid;gap:10px;max-width:420px}
+input,select{padding:11px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:1rem;width:100%}
+#msg{margin:10px 0 0;color:var(--acc);font-weight:700}
+footer{background:var(--hero);color:#a9a9a4;padding:26px 0;font-size:.85rem;text-align:center}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;max-width:460px;width:100%;padding:22px;max-height:90vh;overflow:auto;position:relative}
+.modal-close{position:absolute;top:12px;right:12px;background:transparent;border:1px solid var(--line);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1.1rem;line-height:1}
+.cab-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.cab-tag{font-size:.8rem;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.cab-list{margin:12px 0 16px;padding-left:18px;color:var(--muted);font-size:.92rem}
+.qr-video{width:100%;border-radius:10px;background:#000;aspect-ratio:1/1;object-fit:cover;display:block;margin:12px 0}
+.qr-status{font-size:.9rem;color:var(--muted);margin:8px 0}
+.qr-fallback{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--acc);cursor:pointer;font-weight:700}
+@media(max-width:600px){nav a:nth-child(n+4){display:none}.btn.o{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#top">FIT<b>CLUB</b></a>
+<nav><a href="#classes">Занятия</a><a href="#plans">Тарифы</a><a href="#trainers">Тренеры</a><a href="#app">Приложение</a><a href="#join">Вступить</a></nav></div></header>
+
+<div class="hero" id="top"><div class="w">
+<h1>Будь <span>непобедим</span></h1>
+<p>Современные залы, более 20 видов групповых тренировок и тренеры, которые ведут к результату. Запись на занятие — за три шага.</p>
+<a class="btn" href="#join">Пробное занятие</a><a class="btn o" href="#classes">Расписание</a>
+<div class="stats"><div><b>20+</b><small>видов групповых программ</small></div><div><b>06:00–23:00</b><small>открыто ежедневно</small></div><div><b>QR</b><small>вход без ресепшн</small></div><div><b>24/7</b><small>запись онлайн</small></div></div>
+</div></div>
+
+<section id="classes"><div class="w">
+<h2>Расписание</h2><p class="sub">Выберите день и запишитесь. Свободные места обновляются сразу.</p>
+<div class="tabs" id="tabs"></div><div id="sched"></div>
+</div></section>
+
+<section id="plans" style="background:var(--card)"><div class="w">
+<h2>Тарифы</h2><p class="sub">Без скрытых платежей. Студентам — скидка 20%.</p>
+<div class="grid">
+<div class="card plan"><h3>Базовый</h3><div class="price">15 000 ₸ <small>/ мес</small></div><ul><li>Тренажёрный зал</li><li>Раздевалки и душ</li></ul><a class="btn" href="#join">Выбрать</a></div>
+<div class="card plan hot"><h3>Стандарт</h3><div class="price">25 000 ₸ <small>/ мес</small></div><ul><li>Зал + групповые занятия</li><li>Запись в приложении</li><li>Лист ожидания</li></ul><a class="btn" href="#join">Выбрать</a></div>
+<div class="card plan"><h3>Премиум</h3><div class="price">40 000 ₸ <small>/ мес</small></div><ul><li>Всё из «Стандарт»</li><li>2 персональные тренировки</li><li>Сауна</li></ul><a class="btn" href="#join">Выбрать</a></div>
+</div></div></section>
+
+<section id="trainers"><div class="w">
+<h2>Тренеры</h2><p class="sub">Нажмите на тренера, чтобы открыть его личный кабинет.</p>
+<div class="grid">
+<button type="button" class="card trainer-card" data-trainer="kanat"><h3>Матназаров Канат</h3><p>Кроссфит, функциональный тренинг</p><span class="go">Открыть кабинет →</span></button>
+<button type="button" class="card trainer-card" data-trainer="beknur"><h3>Турганбек Бекнур</h3><p>Силовые тренировки, персональные программы</p><span class="go">Открыть кабинет →</span></button>
+<button type="button" class="card trainer-card" data-trainer="bakdaulet"><h3>Сейлхас Бакдаулет</h3><p>Кардио, Bootcamp, групповые программы</p><span class="go">Открыть кабинет →</span></button>
+</div></div></section>
+
+<section id="app"><div class="w"><div class="app">
+<button type="button" class="qr-btn" id="qrOpen" aria-label="Открыть камеру для сканирования QR-кода"><div class="qr" aria-hidden="true"></div><small>Нажмите для камеры</small></button>
+<div><h2 style="margin:0 0 6px">Вход по QR-коду</h2><p style="margin:0 0 12px;color:#cfcfca;max-width:520px">Нажмите на QR-код, наведите камеру на код на входе и тренируйтесь. Запись на занятия, история посещений и уведомления — в одном месте.</p><button type="button" class="btn" id="qrOpenBtn">Сканировать QR</button></div>
+</div></div></section>
+
+<section id="join" style="background:var(--card)"><div class="w">
+<h2>Записаться на пробное</h2><p class="sub">Оставьте контакты — администратор свяжется с вами.</p>
+<form id="f"><input id="nm" placeholder="Имя" required><input id="ph" placeholder="Телефон" inputmode="tel" required>
+<select id="pl"><option>Базовый</option><option selected>Стандарт</option><option>Премиум</option></select>
+<button class="btn" type="submit">Отправить заявку</button></form><p id="msg" role="status"></p>
+</div></section>
+
+<footer><div class="w">© 2026 FitClub · Алматы, Казахстан · Учебный проект по курсу Design Patterns</div></footer>
+
+<div class="modal" id="cabModal" role="dialog" aria-modal="true" aria-labelledby="cabName">
+<div class="modal-box">
+<button type="button" class="modal-close" id="cabClose" aria-label="Закрыть">×</button>
+<h3 id="cabName" style="margin:0 28px 4px 0;font-size:1.3rem"></h3>
+<p id="cabRole" style="margin:0;color:var(--muted)"></p>
+<div class="cab-meta" id="cabMeta"></div>
+<strong style="font-size:.9rem">Ближайшие тренировки и услуги:</strong>
+<ul class="cab-list" id="cabList"></ul>
+<a href="#join" class="btn" id="cabBook" style="width:100%;text-align:center">Записаться к тренеру</a>
+</div>
+</div>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+<div class="modal-box">
+<button type="button" class="modal-close" id="qrClose" aria-label="Закрыть">×</button>
+<h3 id="qrTitle" style="margin:0 28px 4px 0">Сканер QR-кода</h3>
+<p class="qr-status" id="qrStatus">Наведите камеру на QR-код клуба…</p>
+<video class="qr-video" id="qrVideo" playsinline muted autoplay></video>
+<canvas id="qrCanvas" hidden></canvas>
+<label class="qr-fallback">Или выбрать / сфотографировать QR<input type="file" id="qrFile" accept="image/*" capture="environment" hidden></label>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script>
+(function(){
+var days=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+var data={
+ "Пн":[["07:00","Кардио","Сейлхас Бакдаулет",4],["18:30","Кроссфит","Матназаров Канат",2],["20:00","Bootcamp","Сейлхас Бакдаулет",0]],
+ "Вт":[["08:00","Функционал","Матназаров Канат",6],["19:00","Силовая","Турганбек Бекнур",3]],
+ "Ср":[["07:00","Кардио","Сейлхас Бакдаулет",5],["18:00","Bootcamp","Сейлхас Бакдаулет",1],["19:30","Кроссфит","Матназаров Канат",4]],
+ "Чт":[["09:00","Функционал","Матназаров Канат",8],["19:00","Силовая","Турганбек Бекнур",2]],
+ "Пт":[["18:00","Кроссфит","Матназаров Канат",3],["19:30","Кардио","Сейлхас Бакдаулет",7]],
+ "Сб":[["10:00","Bootcamp","Сейлхас Бакдаулет",5],["11:30","Силовая","Турганбек Бекнур",6]],
+ "Вс":[["11:00","Восстановление","Турганбек Бекнур",9]]};
+var trainers={
+ kanat:{name:"Матназаров Канат",role:"Кроссфит, функциональный тренинг",tags:["Стаж: 6 лет","Группы и персонально","Зал: Кроссфит-зона"],items:["Пн 18:30 · Кроссфит","Вт 08:00 · Функционал","Ср 19:30 · Кроссфит","Персональная программа по выносливости"]},
+ beknur:{name:"Турганбек Бекнур",role:"Силовые тренировки, персональные программы",tags:["Стаж: 5 лет","Набор массы и силы","Зал: Тренажёрный"],items:["Вт 19:00 · Силовая","Чт 19:00 · Силовая","Сб 11:30 · Силовая","Индивидуальный план питания и нагрузок"]},
+ bakdaulet:{name:"Сейлхас Бакдаулет",role:"Кардио, Bootcamp, групповые программы",tags:["Стаж: 4 года","Снижение веса","Зал: Групповой"],items:["Пн 07:00 · Кардио","Ср 18:00 · Bootcamp","Пт 19:30 · Кардио","Круговые жиросжигающие тренировки"]}
+};
+var booked={},cur=days[0];
+var tabs=document.getElementById("tabs"),box=document.getElementById("sched");
+function draw(){
+ tabs.innerHTML="";
+ days.forEach(function(d){var b=document.createElement("button");b.textContent=d;b.className=d===cur?"on":"";b.onclick=function(){cur=d;draw()};tabs.appendChild(b)});
+ box.innerHTML="";
+ data[cur].forEach(function(c,i){
+  var k=cur+i,left=c[3]-(booked[k]?1:0),r=document.createElement("div");r.className="row";
+  r.innerHTML='<div class="t">'+c[0]+'</div><div class="n">'+c[1]+'<small>'+c[2]+' · мест: '+left+'</small></div>';
+  var b=document.createElement("button");b.className="btn"+(booked[k]?" done":"");
+  b.textContent=booked[k]?"Вы записаны":(left>0?"Записаться":"Лист ожидания");
+  b.onclick=function(){booked[k]=!booked[k];draw()};
+  if(!booked[k]&&c[3]===0){b.textContent="Лист ожидания"}
+  r.appendChild(b);box.appendChild(r)});
+}
+draw();
+
+var cabModal=document.getElementById("cabModal");
+document.querySelectorAll(".trainer-card").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var t=trainers[btn.getAttribute("data-trainer")];
+  if(!t)return;
+  document.getElementById("cabName").textContent=t.name;
+  document.getElementById("cabRole").textContent=t.role;
+  var meta=document.getElementById("cabMeta");meta.innerHTML="";
+  t.tags.forEach(function(x){var s=document.createElement("span");s.className="cab-tag";s.textContent=x;meta.appendChild(s)});
+  var list=document.getElementById("cabList");list.innerHTML="";
+  t.items.forEach(function(x){var li=document.createElement("li");li.textContent=x;list.appendChild(li)});
+  cabModal.classList.add("open");
+ });
+});
+document.getElementById("cabClose").onclick=function(){cabModal.classList.remove("open")};
+document.getElementById("cabBook").onclick=function(){cabModal.classList.remove("open");document.getElementById("pl").value="Премиум"};
+cabModal.addEventListener("click",function(e){if(e.target===cabModal)cabModal.classList.remove("open")});
+
+var qrModal=document.getElementById("qrModal"),qrVideo=document.getElementById("qrVideo"),qrCanvas=document.getElementById("qrCanvas"),qrStatus=document.getElementById("qrStatus");
+var stream=null,raf=0,detector=("BarcodeDetector" in window)?new BarcodeDetector({formats:["qr_code"]}):null;
+function stopCam(){
+ if(raf){cancelAnimationFrame(raf);raf=0}
+ if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}
+ qrVideo.srcObject=null;
+}
+function onQrResult(val){
+ stopCam();
+ qrStatus.textContent="QR распознан: "+val;
+}
+function scanTick(){
+ if(!stream)return;
+ if(qrVideo.readyState===qrVideo.HAVE_ENOUGH_DATA){
+  var w=qrVideo.videoWidth,h=qrVideo.videoHeight;
+  if(w&&h){
+   qrCanvas.width=w;qrCanvas.height=h;
+   var ctx=qrCanvas.getContext("2d",{willReadFrequently:true});
+   ctx.drawImage(qrVideo,0,0,w,h);
+   if(detector){
+    detector.detect(qrCanvas).then(function(codes){
+     if(codes&&codes.length){onQrResult(codes[0].rawValue)}
+     else{raf=requestAnimationFrame(scanTick)}
+    }).catch(function(){raf=requestAnimationFrame(scanTick)});
+    return;
+   }
+   if(window.jsQR){
+    var img=ctx.getImageData(0,0,w,h);
+    var code=jsQR(img.data,w,h);
+    if(code&&code.data){onQrResult(code.data);return}
+   }
+  }
+ }
+ raf=requestAnimationFrame(scanTick);
+}
+function openQr(){
+ qrModal.classList.add("open");
+ qrStatus.textContent="Запускаю камеру…";
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  qrStatus.textContent="Камера недоступна в этом браузере. Используйте кнопку ниже.";
+  return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}},audio:false})
+ .then(function(s){
+  stream=s;qrVideo.srcObject=s;qrVideo.play();
+  qrStatus.textContent="Наведите камеру на QR-код клуба…";
+  raf=requestAnimationFrame(scanTick);
+ })
+ .catch(function(){
+  qrStatus.textContent="Нет доступа к камере. Разрешите камеру в настройках браузера или выберите фото ниже.";
+ });
+}
+document.getElementById("qrOpen").onclick=openQr;
+document.getElementById("qrOpenBtn").onclick=openQr;
+document.getElementById("qrClose").onclick=function(){stopCam();qrModal.classList.remove("open")};
+qrModal.addEventListener("click",function(e){if(e.target===qrModal){stopCam();qrModal.classList.remove("open")}});
+document.getElementById("qrFile").addEventListener("change",function(e){
+ var file=e.target.files&&e.target.files[0];if(!file)return;
+ var img=new Image();
+ img.onload=function(){
+  qrCanvas.width=img.width;qrCanvas.height=img.height;
+  var ctx=qrCanvas.getContext("2d");ctx.drawImage(img,0,0);
+  if(window.jsQR){
+   var d=ctx.getImageData(0,0,img.width,img.height);
+   var code=jsQR(d.data,img.width,img.height);
+   qrStatus.textContent=code&&code.data?("QR распознан: "+code.data):"QR-код на фото не найден";
+  }else{qrStatus.textContent="Фото загружено"}
+  URL.revokeObjectURL(img.src);
+ };
+ img.src=URL.createObjectURL(file);
+});
+
+document.getElementById("f").addEventListener("submit",function(e){
+ e.preventDefault();
+ var f=this,msg=document.getElementById("msg"),n=document.getElementById("nm").value.trim();
+ fetch("/api/leads",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({name:n,phone:document.getElementById("ph").value.trim(),plan:document.getElementById("pl").value})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){
+  if(x.ok){msg.textContent="Спасибо, "+n+"! Заявка принята, администратор свяжется с вами.";f.reset()}
+  else{msg.textContent=x.j.error||"Не удалось отправить заявку"}})
+ .catch(function(){msg.textContent="Нет связи с сервером, попробуйте позже"});
+});
+})();
+</script>
+</body>
+</html>
